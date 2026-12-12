@@ -18,11 +18,16 @@ This 2019 sample shows how the CYBAVO Android client combines sign-in, wallet sc
 | Wallet screens and navigation | [Main activity](app/src/main/java/com/cybavo/example/wallet/MainActivity.java) and [navigation fragment](app/src/main/java/com/cybavo/example/wallet/NavFragment.java) |
 | Payment intent fields | [PayActivity](app/src/main/java/com/cybavo/example/wallet/pay/PayActivity.java) and [PayFragment](app/src/main/java/com/cybavo/example/wallet/pay/PayFragment.java) |
 | PIN recovery | [Original recovery screen](image/sc_pin_restore.png) |
-## Source map
 
-| Area | Files to inspect |
-| --- | --- |
-| Sign-in and session state | [Authentication package](app/src/main/java/com/cybavo/example/wallet/auth) |
-| Wallet screens and navigation | [Main activity](app/src/main/java/com/cybavo/example/wallet/MainActivity.java) and [navigation fragment](app/src/main/java/com/cybavo/example/wallet/NavFragment.java) |
-| Payment intent fields | [PayActivity](app/src/main/java/com/cybavo/example/wallet/pay/PayActivity.java) and [PayFragment](app/src/main/java/com/cybavo/example/wallet/pay/PayFragment.java) |
-| PIN recovery | [Original recovery screen](image/sc_pin_restore.png) |
+## Which configuration does a debug build use?
+
+A local resource can override a value without changing the checked-in XML. For example, trace the resource named `default_endpoint` through these two source sets.
+
+| Source set | Input | Expected result |
+| --- | --- | --- |
+| Main | [Shared placeholders](app/src/main/res/values/config.xml) | Every variant starts with these values. |
+| Debug | Optional, ignored `app/src/debug/res/values/local_config.xml` | The debug resource with the same name takes priority. A release build does not read this file. |
+
+The filename can differ because Android matches these string resources by type and name. Compare the [Android source set rules](https://developer.android.com/build/build-variants) with the [module settings](app/build.gradle). Both build types set the cleartext traffic placeholder to false in the [manifest](app/src/main/AndroidManifest.xml).
+
+To review this without building, verify that `git check-ignore app/src/debug/res/values/local_config.xml` prints the path and that the shared XML still contains placeholders. This checks version control hygiene only. A value packaged with the app is readable by the client.
