@@ -63,3 +63,9 @@ fastlane/Preview.html
 fastlane/screenshots
 fastlane/test_output
 fastlane/readme.md
+
+# Local signing material and resource overrides
+/app/keystore/
+*.keystore
+*.jks
+/app/src/debug/res/values/local_config.xml

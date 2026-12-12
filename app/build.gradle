@@ -13,7 +13,7 @@ android {
     buildTypes {
 
         debug {
-            manifestPlaceholders = [usesCleartextTraffic:"true"] // allow HTTP
+            manifestPlaceholders = [usesCleartextTraffic:"false"] // HTTPS only
         }
         release {
             minifyEnabled false
@@ -25,20 +25,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
-    signingConfigs {
-        debug {
-            storeFile file('keystore/android-debug')
-            storePassword 'android'
-            keyAlias 'android-debug'
-            keyPassword 'android'
-        }
-        release {
-            storeFile file('keystore/android-release')
-            storePassword 'android'
-            keyAlias 'android-release'
-            keyPassword 'android'
-        }
-    }
+    // Use the local Android debug key. No release signing material is included.
 }
 
 dependencies {
